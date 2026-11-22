@@ -27,6 +27,70 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   overflow-x: hidden;
+}
+
+@layer components {
+  .site-container { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .primary-button { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60; }
+  .ghost-button { @apply inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-blue-200 hover:text-blue-600; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.18em] text-blue-600; }
+  .field-label { @apply mb-2 block text-xs font-bold uppercase tracking-wider text-slate-500; }
+  .field-wrap { @apply flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 transition focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-500/10; }
+  .field-wrap svg { @apply h-4 w-4 shrink-0 text-slate-400; }
+  .field-wrap input { @apply w-full border-0 bg-transparent py-3.5 text-sm text-slate-800 outline-none placeholder:text-slate-400; }
+  .field-wrap input:-webkit-autofill,
+  .field-wrap input:-webkit-autofill:hover,
+  .field-wrap input:-webkit-autofill:focus,
+  .field-wrap input:-webkit-autofill:active {
+    -webkit-text-fill-color: #1e293b;
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+    box-shadow: 0 0 0 1000px #ffffff inset;
+    transition: background-color 9999s ease-out 0s;
+  }
+  .text-input { @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10; }
+  .auth-shell { @apply grid min-h-screen bg-white lg:grid-cols-[minmax(0,0.9fr)_minmax(420px,1.1fr)]; }
+  .auth-card { @apply mx-auto w-full max-w-xl px-6 py-8 sm:px-12 lg:px-20; }
+  .auth-aside { @apply hidden flex-col justify-center bg-slate-950 px-16 text-white lg:flex; background-image: radial-gradient(circle at 80% 20%, rgba(37,99,235,.3), transparent 32%), radial-gradient(circle at 10% 85%, rgba(124,58,237,.22), transparent 30%); }
+  .auth-aside h2 { @apply mt-5 max-w-lg text-5xl font-black leading-tight tracking-tight; }
+  .auth-aside > p:not(.eyebrow) { @apply mt-5 max-w-md text-lg leading-relaxed text-slate-300; }
+  .brand-mark { @apply inline-flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900; }
+  .brand-mark span { @apply inline-flex rounded-lg bg-blue-600 p-2 text-white; }
+  .back-link { @apply inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-blue-600; }
+  .auth-title { @apply mt-3 text-4xl font-black tracking-tight text-slate-900; }
+  .auth-copy { @apply mb-8 mt-4 max-w-md leading-relaxed text-slate-500; }
+  .auth-switch { @apply mt-6 text-center text-sm text-slate-500; }
+  .auth-switch a { @apply font-bold text-blue-600 hover:underline; }
+  .auth-note { @apply mt-12 flex items-center gap-2 text-xs text-slate-400; }
+  .quote-card { @apply mt-16 max-w-lg rounded-2xl border border-white/10 bg-white/5 p-6 text-lg leading-relaxed text-slate-200; }
+  .quote-card span { @apply mt-4 block text-xs font-bold uppercase tracking-widest text-blue-300; }
+  .stat-row { @apply mt-16 flex max-w-lg gap-12 border-t border-white/10 pt-6; }
+  .stat-row div { @apply flex flex-col gap-1; }
+  .stat-row strong { @apply text-3xl font-black; }
+  .stat-row span { @apply text-xs uppercase tracking-wider text-slate-400; }
+  .profile-header { @apply border-b border-slate-200/80 bg-white/90 py-4 backdrop-blur; }
+  .page-title { @apply mt-2 text-4xl font-black tracking-tight text-slate-900; }
+  .page-subtitle { @apply mt-3 text-slate-500; }
+  .stats-grid { @apply grid gap-4 md:grid-cols-3; }
+  .stat-card { @apply rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm; }
+  .stat-card svg { @apply mb-5 h-5 w-5 text-blue-600; }
+  .stat-card span { @apply block text-sm text-slate-500; }
+  .stat-card strong { @apply mt-1 block text-3xl font-black tracking-tight text-slate-900; }
+  .profile-grid { @apply grid gap-6 lg:grid-cols-[.85fr_1.15fr]; }
+  .panel { @apply rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8; }
+  .panel-heading { @apply flex items-start justify-between; }
+  .panel-heading h2 { @apply mt-2 text-2xl font-black tracking-tight text-slate-900; }
+  .avatar { @apply flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-xl font-black text-white; }
+  .empty-state { @apply mt-8 rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-8 text-center text-sm text-slate-500; }
+  .empty-state svg { @apply mx-auto mb-3 text-blue-500; }
+  .empty-state a { @apply mt-3 inline-block font-bold text-blue-600; }
+  .session-list { @apply divide-y divide-slate-100; }
+  .session-item { @apply flex items-center justify-between gap-4 py-5 first:pt-0; }
+  .session-role { @apply text-xs font-bold uppercase tracking-wider text-blue-600; }
+  .session-difficulty { @apply rounded-full bg-slate-100 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500; }
+  .session-item p { @apply mt-2 max-w-lg text-sm font-semibold text-slate-700; }
+  .session-item small { @apply mt-2 block text-xs text-slate-400; }
+  .score-pill { @apply min-w-16 rounded-xl bg-emerald-50 px-3 py-2 text-center text-lg font-black text-emerald-600; }
+  .score-pill span { @apply block text-[9px] font-bold uppercase tracking-wider text-emerald-500; }
 }

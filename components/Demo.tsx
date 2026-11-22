@@ -100,6 +100,7 @@ export default function Demo() {
   const [fillerCount, setFillerCount] = useState<number>(0);
   const [wordCount, setWordCount] = useState<number>(0);
   const [wpm, setWpm] = useState<number>(0);
+  const [saveMessage, setSaveMessage] = useState<string>("");
 
   // References for Browser APIs
   const streamRef = useRef<MediaStream | null>(null);
@@ -348,6 +349,25 @@ export default function Demo() {
     const fillerPenalty = Math.min(45, fillersFound * 7);
     const commResult = Math.max(50, Math.round(92 - fillerPenalty));
     setCommScore(commResult);
+
+    fetch("/api/sessions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        role: activeQuestion.role,
+        difficulty: activeQuestion.difficulty,
+        question: activeQuestion.text,
+        technicalScore: techResult,
+        communicationScore: commResult,
+        wordCount: words,
+        wpm: calcWpm,
+        fillerCount: fillersFound,
+        transcript: currentText,
+      }),
+    }).then(async (response) => {
+      const data = await response.json();
+      setSaveMessage(response.ok ? "Saved to your profile" : data.error || "Sign in to save your history");
+    }).catch(() => setSaveMessage("Sign in to save your history"));
   };
 
   const resetDemo = () => {
@@ -365,6 +385,7 @@ export default function Demo() {
     setFillerCount(0);
     setWordCount(0);
     setWpm(0);
+    setSaveMessage("");
   };
 
   const formatTime = (sec: number) => {
@@ -426,6 +447,7 @@ export default function Demo() {
           <p className="mt-4 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
             Choose your role and difficulty level, trigger microphone recording, and speak your response.
           </p>
+            {saveMessage && <p className="mt-3 text-xs font-semibold text-emerald-600 dark:text-emerald-400">{saveMessage}</p>}
         </div>
 
         {/* Dynamic Selectors Panel */}

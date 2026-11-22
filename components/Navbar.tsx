@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X, Mic, Sun, Moon } from "lucide-react";
+import { Menu, X, Mic, Sun, Moon, UserRound } from "lucide-react";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [user, setUser] = useState<{ name: string } | null>(null);
 
   // Sync theme selection on mount
   useEffect(() => {
@@ -19,6 +20,10 @@ export default function Navbar() {
     } else {
       document.documentElement.classList.remove("dark");
     }
+  }, []);
+
+  useEffect(() => {
+    fetch("/api/auth/me").then((response) => response.json()).then((data) => setUser(data.user));
   }, []);
 
   // Toggle dark class on <html>
@@ -93,13 +98,7 @@ export default function Navbar() {
               {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
             </button>
 
-            <a
-              href="#demo"
-              onClick={(e) => handleScroll(e, "demo")}
-              className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm hover:shadow-md transition-all"
-            >
-              Start Practicing
-            </a>
+            {user ? <a href="/profile" className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:border-blue-200 hover:text-blue-600"><UserRound className="h-4 w-4" />{user.name.split(" ")[0]}</a> : <a href="/login" className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all hover:bg-blue-700">Sign in</a>}
           </div>
 
           {/* Mobile Menu Panel Controls */}
