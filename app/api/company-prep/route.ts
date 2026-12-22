@@ -1,0 +1,6 @@
+import { NextResponse } from "next/server";
+import { getCurrentUser } from "@/lib/auth";
+import { getDb } from "@/lib/mongodb";
+import { runAI } from "@/lib/ai";
+import { companySchema } from "@/lib/feature-schemas";
+export async function POST(request: Request) { const user = await getCurrentUser(); if (!user) return NextResponse.json({ error: "You must be signed in." }, { status: 401 }); try { const body = await request.json(); const company = String(body.company || "").trim().slice(0, 120); const role = String(body.role || "Software Engineer").trim().slice(0, 120); if (!company) return NextResponse.json({ error: "Company name is required." }, { status: 400 }); const result = await runAI("Create a company-oriented practice plan using general role knowledge. Never claim these are verified company interview questions. Clearly distinguish AI-generated practice from sourced historical questions.", `Company: ${company}\nTarget role: ${role}\nCandidate context: ${String(body.context || "Not provided").slice(0, 12000)}`, companySchema); const db = await getDb(); await db.collection("companyPlans").insertOne({ userId: user.id, company, role, result, createdAt: new Date() }); return NextResponse.json({ result }); } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to create company plan." }, { status: 500 }); } }

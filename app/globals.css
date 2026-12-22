@@ -93,4 +93,61 @@ body {
   .session-item small { @apply mt-2 block text-xs text-slate-400; }
   .score-pill { @apply min-w-16 rounded-xl bg-emerald-50 px-3 py-2 text-center text-lg font-black text-emerald-600; }
   .score-pill span { @apply block text-[9px] font-bold uppercase tracking-wider text-emerald-500; }
+  .dashboard-shell { @apply min-h-screen bg-[#f7f9fc] lg:grid lg:grid-cols-[250px_minmax(0,1fr)]; }
+  .dashboard-sidebar { @apply flex min-h-16 flex-row items-center gap-6 bg-slate-950 px-5 py-4 text-white lg:min-h-screen lg:flex-col lg:items-stretch lg:px-6 lg:py-8; }
+  .dashboard-sidebar .brand-mark { @apply text-white; }
+  .dashboard-sidebar .brand-mark span { @apply bg-blue-600; }
+  .dashboard-content { @apply mx-auto w-full max-w-7xl px-5 py-8 sm:px-8 lg:px-12 lg:py-12; }
+  .sidebar-link { @apply flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-400 transition hover:bg-white/10 hover:text-white; }
+  .sidebar-link-active { @apply bg-blue-600/20 text-blue-300; }
+  .dashboard-title { @apply mt-2 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl; }
+  .dashboard-subtitle { @apply mt-3 text-slate-500; }
+  .metric-grid { @apply grid gap-4 md:grid-cols-3; }
+  .metric-card { @apply rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm; }
+  .metric-icon { @apply mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600; }
+  .metric-icon svg { @apply h-5 w-5; }
+  .metric-card p { @apply text-sm text-slate-500; }
+  .metric-card strong { @apply mt-1 block truncate text-2xl font-black tracking-tight text-slate-950; }
+  .metric-card small { @apply mt-2 block text-xs text-slate-400; }
+  .dashboard-grid { @apply grid gap-6 lg:grid-cols-[1.35fr_.65fr]; }
+  .dashboard-panel { @apply rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8; }
+  .dashboard-panel h2 { @apply text-2xl font-black tracking-tight text-slate-900; }
+  .history-row { @apply flex items-center justify-between gap-4 rounded-xl border border-slate-100 p-4 transition hover:border-blue-200 hover:bg-blue-50/40; }
+  .status-complete, .status-progress { @apply rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider; }
+  .status-complete { @apply bg-emerald-50 text-emerald-700; }
+  .status-progress { @apply bg-amber-50 text-amber-700; }
+  .setup-shell, .room-shell { @apply min-h-screen bg-[#f7f9fc]; }
+  .setup-grid { @apply grid gap-6 lg:grid-cols-[1.25fr_.75fr]; }
+  .mode-grid { @apply grid gap-3 sm:grid-cols-2; }
+  .mode-card { @apply flex min-h-20 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 text-left text-sm font-bold text-slate-600 transition hover:border-blue-300 hover:bg-blue-50; }
+  .mode-card-selected { @apply border-blue-500 bg-blue-50 text-blue-700 ring-4 ring-blue-500/10; }
+  .form-grid { @apply grid gap-5 sm:grid-cols-2; }
+  .form-grid label { @apply block; }
+  .upload-box { @apply flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-4 transition hover:border-blue-400 hover:bg-blue-50; }
+  .upload-box strong { @apply block text-sm font-bold text-slate-800; }
+  .upload-box small { @apply mt-1 block text-xs text-slate-400; }
+  .room-header { @apply flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4 sm:px-8; }
+  .room-grid { @apply grid gap-6 lg:grid-cols-[1.2fr_.8fr]; }
+  .progress-track, .score-track { @apply h-2 overflow-hidden rounded-full bg-slate-100; }
+  .progress-track div, .score-track div { @apply h-full rounded-full bg-blue-600 transition-all; }
+  .rubric-row { @apply flex items-center gap-3 rounded-xl bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-600; }
+  .tools-shell { @apply min-h-screen bg-[#f7f9fc]; }
+  .tools-tabs { @apply flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm; }
+  .tools-tab { @apply inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-slate-500 transition hover:bg-slate-50 hover:text-slate-900; }
+  .tools-tab-active { @apply bg-slate-950 text-white hover:bg-slate-900 hover:text-white; }
+  .tools-panel { @apply rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8; }
+  .code-editor { @apply min-h-72 w-full rounded-xl border border-slate-800 bg-slate-950 p-4 font-mono text-sm leading-6 text-slate-100 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10; }
+  .result-card { @apply mt-8 rounded-2xl border border-blue-100 bg-blue-50/40 p-5 sm:p-6; }
+  .result-score { @apply mt-5 text-5xl font-black text-blue-700; }
+  .result-score small { @apply ml-3 text-sm font-bold text-slate-500; }
+  .result-section { @apply mt-5 border-t border-blue-100 pt-4; }
+  .result-section h3 { @apply text-sm font-black text-slate-800; }
+  .result-section p, .result-section li { @apply mt-2 text-sm leading-6 text-slate-600; }
+  .result-section ul { @apply mt-2 space-y-1; }
+  .report-hero { @apply flex flex-col rounded-2xl bg-slate-950 p-6 text-white; }
+  .report-hero strong { @apply text-5xl font-black text-blue-300; }
+  .report-hero span { @apply mt-2 text-sm text-slate-300; }
+  .report-question { @apply grid gap-3 rounded-xl border border-slate-100 p-5 sm:grid-cols-[1fr_auto]; }
+  .report-question h2 { @apply text-lg font-bold text-slate-900; }
+  .report-question > strong { @apply text-2xl font-black text-blue-600; }
 }

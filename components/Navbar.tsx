@@ -98,7 +98,7 @@ export default function Navbar() {
               {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
             </button>
 
-            {user ? <a href="/profile" className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:border-blue-200 hover:text-blue-600"><UserRound className="h-4 w-4" />{user.name.split(" ")[0]}</a> : <a href="/login" className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all hover:bg-blue-700">Sign in</a>}
+            {user ? <a href="/dashboard" className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:border-blue-200 hover:text-blue-600"><UserRound className="h-4 w-4" />{user.name.split(" ")[0]}</a> : <a href="/login" className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all hover:bg-blue-700">Sign in</a>}
           </div>
 
           {/* Mobile Menu Panel Controls */}

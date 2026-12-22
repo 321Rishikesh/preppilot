@@ -1,0 +1,6 @@
+import { NextResponse } from "next/server";
+import { getCurrentUser } from "@/lib/auth";
+import { getDb } from "@/lib/mongodb";
+import { runAI } from "@/lib/ai";
+import { codeSchema } from "@/lib/feature-schemas";
+export async function POST(request: Request) { const user = await getCurrentUser(); if (!user) return NextResponse.json({ error: "You must be signed in." }, { status: 401 }); try { const body = await request.json(); const code = String(body.code || "").slice(0, 30000); const prompt = String(body.prompt || "").slice(0, 8000); const language = String(body.language || "JavaScript"); if (!code || !prompt) return NextResponse.json({ error: "Problem and code are required." }, { status: 400 }); const result = await runAI("Review code statically. Never claim that code was executed. Identify uncertainty, correctness issues, complexity, and tests based only on the prompt and submitted code.", `Language: ${language}\nProblem:\n${prompt}\nCode:\n${code}`, codeSchema); const db = await getDb(); await db.collection("codingReviews").insertOne({ userId: user.id, language, prompt, code, result, createdAt: new Date() }); return NextResponse.json({ result }); } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to review code." }, { status: 500 }); } }

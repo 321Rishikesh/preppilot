@@ -1,0 +1,6 @@
+import { NextResponse } from "next/server";
+import { getCurrentUser } from "@/lib/auth";
+import { getDb } from "@/lib/mongodb";
+import { runAI } from "@/lib/ai";
+import { matchSchema } from "@/lib/feature-schemas";
+export async function POST(request: Request) { const user = await getCurrentUser(); if (!user) return NextResponse.json({ error: "You must be signed in." }, { status: 401 }); try { const body = await request.json(); const resumeText = String(body.resumeText || "").slice(0, 30000); const jobDescription = String(body.jobDescription || "").slice(0, 30000); if (!resumeText || !jobDescription) return NextResponse.json({ error: "Resume text and job description are required." }, { status: 400 }); const result = await runAI("Compare only the supplied resume and job description. The score is an estimate, not an ATS score or hiring probability. Do not invent experience.", `Resume:\n${resumeText}\n\nJob description:\n${jobDescription}`, matchSchema); const db = await getDb(); const saved = await db.collection("matches").insertOne({ userId: user.id, resumeText, jobDescription, result, createdAt: new Date() }); return NextResponse.json({ id: saved.insertedId.toString(), result }); } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to compare documents." }, { status: 500 }); } }

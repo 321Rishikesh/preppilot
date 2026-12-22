@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Mic, Square, AlertTriangle, CheckCircle, Sparkles, RefreshCw, Volume2, Info, Clock, Check, Plus } from "lucide-react";
+import { Mic, Square, AlertTriangle, CheckCircle, Sparkles, RefreshCw, Volume2, Info, Clock, Check, Plus, FileUp } from "lucide-react";
 
 interface Question {
   id: string;
@@ -70,6 +70,30 @@ const QUESTION_BANK: Question[] = [
       strength: "Solid understanding of assets optimization, bundle code splitting, and CDN cache rules.",
       improve: "Explain Core Web Vitals (like LCP and Cumulative Layout Shift) and SSR performance strategies."
     }
+  },
+  {
+    id: "devops-deployment",
+    role: "DevOps",
+    difficulty: "Senior",
+    text: "How would you design a safe CI/CD pipeline for a production web application?",
+    keywords: ["pipeline", "testing", "deployment", "rollback", "docker", "monitoring", "secrets"],
+    tips: { strength: "You covered the core stages of a production delivery pipeline.", improve: "Include rollback strategy, secrets management, and post-deploy monitoring." }
+  },
+  {
+    id: "data-modeling",
+    role: "Data Engineer",
+    difficulty: "Junior",
+    text: "How would you design a reliable data pipeline from an event source to an analytics warehouse?",
+    keywords: ["batch", "stream", "schema", "warehouse", "quality", "partition", "monitoring"],
+    tips: { strength: "You identified the important pipeline stages and data quality concerns.", improve: "Discuss schema evolution, retries, idempotency, and partitioning." }
+  },
+  {
+    id: "behavioral-star",
+    role: "Behavioral",
+    difficulty: "Junior",
+    text: "Tell me about a difficult project decision and how you communicated it to your team.",
+    keywords: ["situation", "task", "action", "result", "tradeoff", "communication", "outcome"],
+    tips: { strength: "Your example showed ownership and a clear outcome.", improve: "Use a concise STAR structure and quantify the result where possible." }
   }
 ];
 
@@ -101,6 +125,8 @@ export default function Demo() {
   const [wordCount, setWordCount] = useState<number>(0);
   const [wpm, setWpm] = useState<number>(0);
   const [saveMessage, setSaveMessage] = useState<string>("");
+  const [resumeName, setResumeName] = useState<string>("");
+  const [resumeMessage, setResumeMessage] = useState<string>("");
 
   // References for Browser APIs
   const streamRef = useRef<MediaStream | null>(null);
@@ -112,6 +138,26 @@ export default function Demo() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const startTimeRef = useRef<number>(0);
   const timerIntervalRef = useRef<any>(null);
+
+  async function uploadResume(file: File) {
+    setResumeName(file.name);
+    setResumeMessage("Uploading and extracting text…");
+    const form = new FormData();
+    form.append("file", file);
+    form.append("kind", "resume");
+    try {
+      const response = await fetch("/api/documents", { method: "POST", body: form });
+      const data = await response.json().catch(() => ({}));
+      if (response.status === 401) {
+        setResumeMessage("Sign in to save and analyze your resume.");
+        return;
+      }
+      if (!response.ok) throw new Error(data.error || `Upload failed (${response.status}).`);
+      setResumeMessage("Resume uploaded. Use Interview Studio for personalized questions.");
+    } catch (error) {
+      setResumeMessage(error instanceof Error ? error.message : "Upload failed. Please try again.");
+    }
+  }
 
   // 1. Detect active question when selectors update
   useEffect(() => {
@@ -469,6 +515,12 @@ export default function Demo() {
                 <option value="Frontend">Frontend Developer</option>
                 <option value="Backend">Backend Developer</option>
                 <option value="System Design">System Design Architect</option>
+                <option value="DevOps">DevOps Engineer</option>
+                <option value="Data Engineer">Data Engineer</option>
+                <option value="Behavioral">Behavioral / HR</option>
+                <option value="Project Manager">Project Manager</option>
+                <option value="Engineering Manager">Engineering Manager</option>
+                <option value="Product Manager">Product Manager</option>
               </select>
             </div>
 
@@ -502,6 +554,22 @@ export default function Demo() {
             </button>
           )}
         </div>
+
+          {/* Resume upload */}
+          <div className="mb-8 rounded-2xl border border-dashed border-blue-200 bg-blue-50/50 dark:border-blue-900/60 dark:bg-blue-950/20 p-5">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">Personalize your practice</p>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Upload your resume to extract your real experience and generate targeted questions.</p>
+                {resumeMessage && <p className="mt-2 text-xs font-semibold text-blue-700 dark:text-blue-300">{resumeMessage}{resumeMessage.startsWith("Sign in") && <>{" "}<a href="/login" className="underline">Sign in</a></>}</p>}
+              </div>
+              <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-700">
+                <FileUp className="h-4 w-4" />
+                {resumeName ? resumeName : "Upload resume"}
+                <input type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="sr-only" onChange={(event) => event.target.files?.[0] && void uploadResume(event.target.files[0])} />
+              </label>
+            </div>
+          </div>
 
         {/* Demo Workspace Interface Card */}
         <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden transition-colors">

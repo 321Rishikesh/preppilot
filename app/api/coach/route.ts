@@ -1,0 +1,6 @@
+import { NextResponse } from "next/server";
+import { getCurrentUser } from "@/lib/auth";
+import { getDb } from "@/lib/mongodb";
+import { runAI } from "@/lib/ai";
+import { coachSchema } from "@/lib/feature-schemas";
+export async function POST(request: Request) { const user = await getCurrentUser(); if (!user) return NextResponse.json({ error: "You must be signed in." }, { status: 401 }); try { const body = await request.json(); const message = String(body.message || "").trim().slice(0, 6000); if (!message) return NextResponse.json({ error: "Ask the coach a question." }, { status: 400 }); const result = await runAI("You are a practical interview coach. Give accurate, supportive, concise guidance. Do not make claims about the candidate beyond supplied context.", `Candidate role: ${user.role}\nResume/job context: ${String(body.context || "Not provided").slice(0, 16000)}\nPrevious performance: ${String(body.performance || "Not provided").slice(0, 8000)}\nUser request: ${message}`, coachSchema); const db = await getDb(); await db.collection("coachMessages").insertOne({ userId: user.id, message, result, createdAt: new Date() }); return NextResponse.json({ result }); } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to reach the coach." }, { status: 500 }); } }

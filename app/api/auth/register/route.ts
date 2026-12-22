@@ -30,6 +30,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ user: publicUser({ ...user, _id: result.insertedId }) }, { status: 201 });
   } catch (error) {
     console.error("Registration error", error);
-    return NextResponse.json({ error: "Unable to create your account right now." }, { status: 500 });
+    const message = error instanceof Error ? error.message : "Unknown registration error";
+    const isDatabaseError = /mongo|mongodb|server selection|connect|MONGODB_URI/i.test(message);
+    return NextResponse.json({ error: process.env.NODE_ENV === "development" && !isDatabaseError ? message : isDatabaseError ? "The database is unavailable. Check MONGODB_URI and restart the dev server after updating it." : "Unable to create your account right now." }, { status: 500 });
   }
 }

@@ -17,18 +17,23 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
     event.preventDefault();
     setError("");
     setLoading(true);
-    const response = await fetch(`/api/auth/${isRegister ? "register" : "login"}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, password }),
-    });
-    const data = await response.json();
-    if (!response.ok) {
-      setError(data.error || "Something went wrong.");
+    try {
+      const response = await fetch(`/api/auth/${isRegister ? "register" : "login"}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, password }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setError(data.error || `Request failed (${response.status}).`);
+        setLoading(false);
+        return;
+      }
+      router.push("/profile");
+    } catch {
+      setError("The server could not be reached. Make sure the dev server is running and try again.");
       setLoading(false);
-      return;
     }
-    router.push("/profile");
   }
 
   return (
